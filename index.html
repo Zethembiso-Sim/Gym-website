@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Fitness Facility</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+	<nav class="navbar">
+		<ul>
+			<li><a href="index.html">HOME</a></li>
+			<li><a href="#subscribe">SUBSCRIBE</a></li>
+			<li><a href="faq.html">FAQ</a></li>
+		</ul>
+	</nav>
+
+	<section id="home" class="hero">
+		<div class="hero-content fade-in">
+			<h1>Fitness Facility</h1>
+			<h3>Train • Transform • Triumph</h3>
+			<p>
+				Fitness Facility delivers a premium training experience with top-tier equipment, knowledgeable
+				staff, and a focused atmosphere. From strength training to functional workouts, we give you the
+				tools and space to elevate your performance and reach your goals effectively.
+			</p>
+		</div>
+	</section>
+
+	<!-- GYM PREVIEW SLIDESHOW -->
+	<section class="slideshow-section fade-in">
+		<div class="slideshow-container">
+			<!-- Slide 1 -->
+			<div class="slide">
+				<img loading="lazy" src="state-equipment.jpeg" alt="Gym Equipment" />
+				<div class="caption">State-of-the-art training equipment</div>
+			</div>
+
+			<!-- Slide 2 -->
+			<div class="slide">
+				<img loading="lazy" src="equipment.jpg" alt="Cardio Area" />
+				<div class="caption">Spacious cardio and endurance zone</div>
+			</div>
+
+			<!-- Slide 3 -->
+			<div class="slide">
+				<img loading="lazy" src="weights.jpg" alt="Weights Area" />
+				<div class="caption">Fully equipped strength + weights area</div>
+			</div>
+
+			<!-- Slide 4 -->
+			<div class="slide">
+				<img loading="lazy" src="HIIT.jpg" alt="Studio" />
+				<div class="caption">Modern studio for group and HIIT classes</div>
+			</div>
+
+			<!-- Controls -->
+			<button class="prev" aria-label="Previous slide">&#10094;</button>
+			<button class="next" aria-label="Next slide">&#10095;</button>
+		</div>
+
+		<!-- Dots -->
+		<div class="dots">
+			<button class="dot" aria-label="Slide 1"></button>
+			<button class="dot" aria-label="Slide 2"></button>
+			<button class="dot" aria-label="Slide 3"></button>
+			<button class="dot" aria-label="Slide 4"></button>
+		</div>
+	</section>
+
+	<!-- PRICING SECTION -->
+	<section id="subscribe" class="pricing-section">
+		<h2 class="fade-in">Our Membership Plans</h2>
+
+		<div class="pricing-container">
+			<!-- Basic Plan -->
+			<div class="pricing-card slide-up">
+				<h3>Basic Plan</h3>
+				<p class="price">R199 / month</p>
+				<ul>
+					<li>Access to gym equipment</li>
+					<li>Locker room access</li>
+					<li>Free WiFi</li>
+				</ul>
+				<button class="btn subscribe-btn">Choose Plan</button>
+			</div>
+
+			<!-- Standard Plan -->
+			<div class="pricing-card slide-up">
+				<h3>Standard Plan</h3>
+				<p class="price">R299 / month</p>
+				<ul>
+					<li>Everything in Basic</li>
+					<li>Group classes</li>
+					<li>1 Free Personal Trainer Session</li>
+				</ul>
+				<button class="btn subscribe-btn">Choose Plan</button>
+			</div>
+
+			<!-- Premium Plan -->
+			<div class="pricing-card featured slide-up">
+				<h3>Premium Plan</h3>
+				<p class="price">R399 / month</p>
+				<ul>
+					<li>Everything in Standard</li>
+					<li>Unlimited Trainer Sessions</li>
+					<li>Sauna + Pool Access</li>
+				</ul>
+				<button class="btn subscribe-btn">Choose Plan</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- SUBSCRIPTION POPUP FORM -->
+	<div id="subscriptionPopup" class="popup-overlay" aria-hidden="true">
+		<div class="popup-box slide-up" role="dialog" aria-modal="true">
+			<button id="closePopup" class="close-btn" aria-label="Close">&times;</button>
+
+			<h2 id="selectedPlanTitle">Subscribe</h2>
+
+			<form id="subscriptionForm" novalidate>
+				<label for="fullName">Full Name</label>
+				<input type="text" id="fullName" required />
+
+				<label for="idNumber">ID Number</label>
+				<input type="text" id="idNumber" maxlength="13" inputmode="numeric" required />
+
+				<small id="idError" class="error-message" aria-live="polite"></small>
+
+				<label for="email">Email Address</label>
+				<input type="email" id="email" required />
+
+				<label for="cellphone">Cellphone Number</label>
+				<input type="tel" id="cellphone" maxlength="10" inputmode="tel" required />
+
+				<label for="duration">Subscription Duration</label>
+				<select id="duration">
+					<option value="1 Month">1 Month</option>
+					<option value="3 Months">3 Months</option>
+					<option value="6 Months">6 Months</option>
+					<option value="12 Months">12 Months</option>
+				</select>
+
+				<button type="submit" class="btn full-btn">Continue to Payment</button>
+			</form>
+		</div>
+	</div>
+
+	<!-- PAYMENT GATEWAY POPUP -->
+	<div id="paymentPopup" class="popup-overlay" aria-hidden="true">
+		<div class="popup-box slide-up" role="dialog" aria-modal="true">
+			<button id="closePayment" class="close-btn" aria-label="Close">&times;</button>
+
+			<h2>Choose Payment Method</h2>
+
+			<div class="payment-options">
+				<button class="pay-btn" data-method="card">Visa / MasterCard</button>
+				<button class="pay-btn" data-method="capitec">Capitec Pay</button>
+				<button class="pay-btn" data-method="apple">Apple Pay</button>
+				<button class="pay-btn" data-method="paypal">PayPal</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- FOOTER -->
+	<footer>
+		<p>&copy; 2025 Fitness Facility | All Rights Reserved</p>
+		<p>
+			<a href="#privacy">Privacy</a> | <a href="#terms">Terms & Conditions</a> |
+			<a href="#contact">Contact</a>
+		</p>
+	</footer>
+
+	<script>
+		/* ---------------------------
+		   SLIDESHOW (stable + manual)
+		----------------------------*/
+		(function () {
+			const slides = document.querySelectorAll(".slide");
+			const dots = document.querySelectorAll(".dot");
+			const prev = document.querySelector(".prev");
+			const next = document.querySelector(".next");
+			let slideIndex = 1;
+			let autoInterval = null;
+			const total = slides.length;
+
+			function showSlides(n) {
+				if (!slides.length) return;
+				if (n > total) slideIndex = 1;
+				if (n < 1) slideIndex = total;
+
+				slides.forEach(s => s.style.display = "none");
+				dots.forEach(d => d.classList.remove("active-dot"));
+
+				slides[slideIndex - 1].style.display = "block";
+				dots[slideIndex - 1].classList.add("active-dot");
+			}
+
+			function nextSlide() {
+				slideIndex++;
+				showSlides(slideIndex);
+			}
+			function prevSlide() {
+				slideIndex--;
+				showSlides(slideIndex);
+			}
+
+			// initial
+			showSlides(slideIndex);
+
+			// auto
+			autoInterval = setInterval(() => {
+				slideIndex++;
+				showSlides(slideIndex);
+			}, 5000);
+
+			// controls
+			if (next) next.addEventListener("click", () => { nextSlide(); resetAuto(); });
+			if (prev) prev.addEventListener("click", () => { prevSlide(); resetAuto(); });
+
+			dots.forEach((dot, i) => {
+				dot.addEventListener("click", () => {
+					slideIndex = i + 1;
+					showSlides(slideIndex);
+					resetAuto();
+				});
+			});
+
+			function resetAuto() {
+				if (autoInterval) clearInterval(autoInterval);
+				autoInterval = setInterval(() => {
+					slideIndex++;
+					showSlides(slideIndex);
+				}, 5000);
+			}
+		})();
+
+		/* ---------------------------
+		   SUBSCRIPTION POPUP + FORM
+		----------------------------*/
+		(function () {
+			const planButtons = document.querySelectorAll(".subscribe-btn");
+			const subscriptionPopup = document.getElementById("subscriptionPopup");
+			const paymentPopup = document.getElementById("paymentPopup");
+			const closePopup = document.getElementById("closePopup");
+			const closePayment = document.getElementById("closePayment");
+			const selectedPlanTitle = document.getElementById("selectedPlanTitle");
+			const subscriptionForm = document.getElementById("subscriptionForm");
+			const idNumber = document.getElementById("idNumber");
+			const idError = document.getElementById("idError");
+			const cellphone = document.getElementById("cellphone");
+
+			const planNames = ["Basic Plan", "Standard Plan", "Premium Plan"];
+
+			planButtons.forEach((btn, idx) => {
+				btn.addEventListener("click", (e) => {
+					e.preventDefault();
+					selectedPlanTitle.textContent = "Subscribe to " + (planNames[idx] || "Plan");
+					openOverlay(subscriptionPopup);
+				});
+			});
+
+			function openOverlay(el) {
+				if (!el) return;
+				el.style.display = "flex";
+				el.setAttribute("aria-hidden", "false");
+			}
+			function closeOverlay(el) {
+				if (!el) return;
+				el.style.display = "none";
+				el.setAttribute("aria-hidden", "true");
+			}
+
+			if (closePopup) closePopup.addEventListener("click", () => closeOverlay(subscriptionPopup));
+			if (closePayment) closePayment.addEventListener("click", () => closeOverlay(paymentPopup));
+
+			// Basic ID validation (SA ID format: 13 digits)
+			idNumber && idNumber.addEventListener("input", () => {
+				const val = idNumber.value.trim();
+				if (val.length !== 13 || isNaN(val)) {
+					idError.textContent = "Invalid South African ID number (must be 13 digits).";
+				} else {
+					idError.textContent = "";
+				}
+			});
+
+			// Basic cellphone validation (10 digits)
+			cellphone && cellphone.addEventListener("input", () => {
+				const val = cellphone.value.replace(/\D/g, "");
+				cellphone.value = val;
+			});
+
+			// Form submit -> show payment popup (client-side only)
+			if (subscriptionForm) {
+				subscriptionForm.addEventListener("submit", (e) => {
+					e.preventDefault();
+					// basic checks
+					if (idError && idError.textContent) {
+						alert("Please fix the ID number before continuing.");
+						return;
+					}
+					const name = document.getElementById("fullName").value.trim();
+					const email = document.getElementById("email").value.trim();
+					const phone = document.getElementById("cellphone").value.trim();
+					if (!name || !email || !phone) {
+						alert("Please complete all required fields.");
+						return;
+					}
+
+					// Save the subscription info locally (optional)
+					const subs = JSON.parse(localStorage.getItem("subscriptions") || "[]");
+					subs.push({
+						name,
+						email,
+						phone,
+						id: document.getElementById("idNumber").value.trim(),
+						plan: selectedPlanTitle.textContent,
+						duration: document.getElementById("duration").value,
+						date: new Date().toISOString()
+					});
+					localStorage.setItem("subscriptions", JSON.stringify(subs));
+
+					closeOverlay(subscriptionPopup);
+					openOverlay(paymentPopup);
+				});
+			}
+
+			// Payment buttons (placeholder)
+			document.querySelectorAll(".pay-btn").forEach(btn => {
+				btn.addEventListener("click", () => {
+					// Placeholder: replace with real payment integration
+					alert("Payment integration not yet configured. This is a placeholder for: " + btn.dataset.method);
+				});
+			});
+
+			// Close overlay when clicking outside popup-box
+			document.querySelectorAll(".popup-overlay").forEach(overlay => {
+				overlay.addEventListener("click", (e) => {
+					if (e.target === overlay) closeOverlay(overlay);
+				});
+			});
+		})();
+	</script>
+</body>
+</html>

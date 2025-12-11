@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FAQ | Fitness Facility</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+	<!-- NAVIGATION -->
+	<nav class="navbar">
+		<ul>
+			<li><a href="index.html">HOME</a></li>
+			<li><a href="faq.html">FAQ</a></li>
+		</ul>
+	</nav>
+
+	<!-- HEADER -->
+	<section class="faq-hero fade-in">
+		<h1>Frequently Asked Questions</h1>
+		<p>Find answers, ask questions, and get help directly from the Fitness Facility team.</p>
+	</section>
+
+	<!-- READY-MADE FAQ QUESTIONS WITH ANSWERS -->
+	<section class="faq-container slide-up">
+
+		<div class="faq-item">
+			<button class="faq-question">What are your operating hours?</button>
+			<div class="faq-answer">
+				<p>We are open daily from <b>5:00 AM to 10:00 PM</b>.</p>
+			</div>
+		</div>
+
+		<div class="faq-item">
+			<button class="faq-question">Do you offer personal trainers?</button>
+			<div class="faq-answer">
+				<p>Yes! Our certified personal trainers are available for all membership plans. Premium members get <b>unlimited sessions</b>.</p>
+			</div>
+		</div>
+
+		<div class="faq-item">
+			<button class="faq-question">Do you provide student discounts?</button>
+			<div class="faq-answer">
+				<p>Yes, students with a valid student card receive a <b>15% discount</b> on all plans.</p>
+			</div>
+		</div>
+
+		<div class="faq-item">
+			<button class="faq-question">Can I freeze my membership?</button>
+			<div class="faq-answer">
+				<p>You can freeze your membership for up to <b>2 months</b> per year at no extra cost.</p>
+			</div>
+		</div>
+
+	</section>
+
+	<!-- USER SUBMISSION FORM -->
+	<section class="question-form fade-in">
+		<h2>Ask a Question</h2>
+
+		<form id="askForm">
+			<input type="text" id="questionInput" maxlength="120" placeholder="Type your question..." required>
+			<button type="submit">Submit Question</button>
+		</form>
+	</section>
+
+	<!-- USER QUESTIONS DISPLAY -->
+	<section class="user-questions slide-up">
+		<h2>User Questions</h2>
+		<div id="questionsList"></div>
+	</section>
+
+	<script>
+		/*------------------------------
+		  FAQ ACCORDION
+		------------------------------*/
+		document.querySelectorAll('.faq-question').forEach(btn => {
+			btn.addEventListener('click', () => {
+				const ans = btn.nextElementSibling;
+				ans.style.display = ans.style.display === "block" ? "none" : "block";
+			});
+		});
+
+		/*------------------------------
+		 USER QUESTION SYSTEM
+		------------------------------*/
+		let questions = JSON.parse(localStorage.getItem('faqQuestions')) || [];
+
+		const form = document.getElementById('askForm');
+		const questionInput = document.getElementById('questionInput');
+		const questionsList = document.getElementById('questionsList');
+
+		function renderQuestions() {
+			questionsList.innerHTML = "";
+
+			questions.forEach((q, index) => {
+				const div = document.createElement("div");
+				div.classList.add("question-box");
+
+				div.innerHTML = `
+					<p><b>Q:</b> ${escapeHtml(q.text)}</p>
+					<p><b>A:</b> ${q.answer ? escapeHtml(q.answer) : "<span class='no-answer'>No answer yet — awaiting response.</span>"}</p>
+
+					<!-- Owner reply -->
+					<input type="text" class="replyInput" data-index="${index}" placeholder="Reply as owner...">
+					<button class="replyBtn" data-index="${index}">Post Reply</button>
+				`;
+
+				questionsList.appendChild(div);
+			});
+
+			addReplyEvents();
+		}
+
+		function addReplyEvents() {
+			document.querySelectorAll('.replyBtn').forEach(btn => {
+				btn.addEventListener('click', () => {
+					const index = btn.dataset.index;
+					const input = document.querySelector(`.replyInput[data-index="${index}"]`);
+
+					if (input.value.trim() === "") return alert("Reply cannot be empty.");
+
+					questions[index].answer = input.value.trim();
+					input.value = "";
+
+					localStorage.setItem('faqQuestions', JSON.stringify(questions));
+					renderQuestions();
+				});
+			});
+		}
+
+		// Submit new question
+		form.addEventListener('submit', e => {
+			e.preventDefault();
+
+			questions.push({
+				text: questionInput.value,
+				answer: ""
+			});
+
+			questionInput.value = "";
+			localStorage.setItem('faqQuestions', JSON.stringify(questions));
+			renderQuestions();
+		});
+
+		renderQuestions();
+
+		// small helper to avoid injecting HTML
+		function escapeHtml(text) {
+			return text
+				.replace(/&/g, "&amp;")
+				.replace(/</g, "&lt;")
+				.replace(/>/g, "&gt;")
+				.replace(/"/g, "&quot;")
+				.replace(/'/g, "&#039;");
+		}
+	</script>
+</body>
+</html>
